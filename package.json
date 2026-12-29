@@ -9,11 +9,11 @@
     "preview": "vite preview --port 4180"
   },
   "dependencies": {
-    "lucide": "^0.561.0",
-    "motion": "^12.23.12",
-    "three": "^0.181.2"
+    "lucide": "^1.88.0",
+    "motion": "^15.0.1",
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "vite": "^6.2.0"
+    "vite": "^8.4.1"
   }
 }
