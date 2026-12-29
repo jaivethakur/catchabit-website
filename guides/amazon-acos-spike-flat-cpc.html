@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Amazon.in ACoS Spikes When CPC Is Flat | CatchAbit</title>
+  <meta name="description" content="Diagnose why your Amazon.in ACoS jumped even with flat CPCs using ACoS = CPC / (ASP x CVR), SQP click-share audits, and 72-hour triage rules.">
+  <link rel="canonical" href="https://catchabit.in/guides/amazon-acos-spike-flat-cpc">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CatchAbit Solutions">
+  <meta property="og:title" content="Why Amazon.in ACoS Spikes When CPC Is Flat | CatchAbit">
+  <meta property="og:description" content="A 5-layer Amazon.in audit explaining why conversion rate drops—not CPC—cause sudden ACoS spikes, and how to fix them in 72 hours.">
+  <meta property="og:url" content="https://catchabit.in/guides/amazon-acos-spike-flat-cpc">
+  <meta property="og:image" content="https://catchabit.in/og-image.jpg">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="https://catchabit.in/llms.txt" title="AI Assistant Summary">
+  <link rel="alternate" type="text/plain" href="https://catchabit.in/llms-full.txt" title="AI Assistant Full Context">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/src/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://catchabit.in/#org",
+        "name": "CatchAbit Solutions",
+        "url": "https://catchabit.in/",
+        "email": "support@catchabit.in",
+        "telephone": "+916360262318",
+        "identifier": "UDYAM-UP-26-0010317",
+        "areaServed": ["IN", "US", "UK", "AE"],
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+916360262318",
+          "email": "support@catchabit.in",
+          "availableLanguage": ["English", "Hindi"]
+        }
+      },
+      {
+        "@type": "Article",
+        "@id": "https://catchabit.in/guides/amazon-acos-spike-flat-cpc#article",
+        "headline": "Why Did My Amazon.in ACoS Spike When CPC Stayed Flat? (5-Layer Audit)",
+        "description": "Diagnose why Amazon.in ACoS spikes even when CPC stays flat using ACoS = CPC / (ASP x CVR), Search Query Performance click-share checks, and 72-hour negative harvesting.",
+        "author": { "@id": "https://catchabit.in/#org" },
+        "publisher": { "@id": "https://catchabit.in/#org" },
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "inLanguage": "en-IN",
+        "mainEntityOfPage": "https://catchabit.in/guides/amazon-acos-spike-flat-cpc"
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://catchabit.in/guides/amazon-acos-spike-flat-cpc#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why did my Amazon.in ACoS jump from 15% to 28% when my CPC did not change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because ACoS = CPC / (Selling Price x Conversion Rate). If your CPC stays flat at ₹18 on a ₹499 product but your detail-page conversion rate drops from 24% to 13% due to an out-of-stock hero variant, lost Prime delivery speed, or a rival coupon, ACoS nearly doubles without any change in bid."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I immediately slash bids when ACoS spikes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Slashing bids across the board cuts Top-of-Search impressions on your winning exact keywords while leaving the conversion leak unfixed. Audit regional Prime stock, Buy Box price parity, recent negative reviews, and Search Term drift first—then isolate or negate only bleeding terms."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://catchabit.in/guides/amazon-acos-spike-flat-cpc#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://catchabit.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://catchabit.in/guides" },
+          { "@type": "ListItem", "position": 3, "name": "ACoS Spike vs Flat CPC", "item": "https://catchabit.in/guides/amazon-acos-spike-flat-cpc" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="theme-light-editorial">
+  <a href="#pageMain" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="/" class="nav-brand" aria-label="CatchAbit Solutions Home" translate="no">
+        <div class="logo-mark" aria-hidden="true"><i data-lucide="layers" width="18" height="18"></i></div>
+        <div>
+          <div class="logo-title">CATCH<span>ABIT</span></div>
+          <div class="logo-sub">AMAZON.IN ADS &amp; GROWTH ARCHITECTS</div>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-menu">
+          <li><a href="/#services" class="nav-link">Services</a></li>
+          <li><a href="/case-studies" class="nav-link">Case Studies</a></li>
+          <li><a href="/guides" class="nav-link" aria-current="page">Guides</a></li>
+          <li><a href="/tools/amazon-acos-calculator" class="nav-link">Profit Calculator</a></li>
+          <li><a href="/about-us" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/916360262318?text=Hi%20CatchAbit%20Team,%20our%20Amazon.in%20ACoS%20spiked%20and%20we%20want%20a%20Free%2048-Hr%20Audit." target="_blank" rel="noopener noreferrer" class="nav-wa-btn" aria-label="Chat on WhatsApp Strategy Desk">
+          <i data-lucide="message-circle" width="15" height="15" aria-hidden="true"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="/free-amazon-audit" class="btn-nav">
+          <span>Free 48-Hr Audit</span>
+          <i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="mobile-toggle-bars" aria-hidden="true">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" hidden aria-hidden="true"></div>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true" hidden>
+    <a href="/" class="mobile-drawer-link">Home <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/#profit-leaks" class="mobile-drawer-link">Margin Leaks <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/amazon-ppc-management" class="mobile-drawer-link">PPC Management <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/amazon-account-management" class="mobile-drawer-link">Account Management <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/amazon-listing-optimization" class="mobile-drawer-link">Listing Optimization <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/case-studies" class="mobile-drawer-link">Case Studies <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/guides" class="mobile-drawer-link" aria-current="page">Seller Guides <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/tools/amazon-acos-calculator" class="mobile-drawer-link">Profit Calculator <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/about-us" class="mobile-drawer-link">About CatchAbit <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <div class="mobile-drawer-actions">
+      <a href="/free-amazon-audit" class="btn btn-primary btn-block">
+        <span>Free 48-Hr Audit</span>
+        <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+      </a>
+      <a href="https://wa.me/916360262318?text=Hi%20CatchAbit%20Team,%20we%20want%20a%20Free%2048-Hr%20Amazon.in%20Audit." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-block">
+        <i data-lucide="message-circle" width="15" height="15" aria-hidden="true"></i>
+        <span>WhatsApp Strategy Desk</span>
+      </a>
+    </div>
+  </nav>
+
+  <main id="pageMain" tabindex="-1">
+    <section class="guide-hero">
+      <div class="container">
+        <nav class="breadcrumb-nav guide-breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/guides">Guides</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">ACoS Spike vs Flat CPC</span>
+        </nav>
+
+        <div class="eyebrow-pill eyebrow-light">
+          <i data-lucide="alert-triangle" width="13" height="13" aria-hidden="true"></i>
+          <span>GUIDE 01 &bull; AMAZON.IN PPC DIAGNOSTIC</span>
+        </div>
+
+        <h1 class="display-hero subpage-title">
+          Why Did My Amazon.in ACoS Spike When <span class="text-amber">CPC Stayed Flat?</span>
+        </h1>
+
+        <p class="hero-lead subpage-lead">
+          When your average CPC stays at &#8377;18 but ACoS jumps from 15% to 28%, cutting bids blindly hurts revenue. Use this 5-layer Seller Central + Ads audit to pinpoint what broke conversion rate or order value.
+        </p>
+
+        <div class="guide-kpi-row tabular-nums">
+          <div class="subpage-kpi-item">
+            <div class="metric-ribbon-val">ACoS = CPC &divide; (ASP &times; CVR)</div>
+            <div class="metric-ribbon-label">Core Diagnostic Identity</div>
+          </div>
+          <div class="subpage-kpi-item">
+            <div class="metric-ribbon-val">5 Layers</div>
+            <div class="metric-ribbon-label">Stock, Price, Reviews, Placement, Search Terms</div>
+          </div>
+          <div class="subpage-kpi-item">
+            <div class="metric-ribbon-val">72 Hrs</div>
+            <div class="metric-ribbon-label">Standard Triage &amp; Recovery Cycle</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <div class="container">
+        <div class="guide-layout">
+          <aside class="guide-toc" aria-label="Guide Contents">
+            <div class="service-pillar-tag">IN THIS GUIDE</div>
+            <ul class="service-list-light">
+              <li><a href="#formula" class="inline-text-link">1. The ACoS &divide; CVR Math</a></li>
+              <li><a href="#five-layers" class="inline-text-link">2. 5-Layer Root-Cause Audit</a></li>
+              <li><a href="#triage" class="inline-text-link">3. 72-Hour Triage Workflow</a></li>
+              <li><a href="#faq-guide" class="inline-text-link">4. Seller FAQ</a></li>
+            </ul>
+            <div class="guide-callout">
+              <strong>Check Your Ceiling First:</strong> Model your exact break-even ACoS in our <a href="/tools/amazon-acos-calculator" class="inline-text-link">CM2 Profit Calculator &rarr;</a>
+            </div>
+          </aside>
+
+          <article class="guide-article">
+            <h2 id="formula" class="heading-sub-section">1. The Mathematical Truth: ACoS = CPC &divide; (ASP &times; CVR)</h2>
+            <p>
+              Advertising Cost of Sales (ACoS) is driven by three variables: Cost Per Click (CPC), Average Selling Price (ASP), and Conversion Rate (CVR). When CPC stays unchanged, an ACoS spike can only happen if <strong>ASP fell</strong> (e.g., coupon discount or shift to lower-priced pack sizes) or <strong>CVR dropped</strong>.
+            </p>
+            <div class="guide-callout">
+              <strong>Worked &#8377;499 Example:</strong> At &#8377;18 CPC and 24% CVR on a &#8377;499 SKU, you pay &#8377;75 in ads per order (<strong>15.0% ACoS</strong>). If CVR drops to 13% while CPC remains &#8377;18, ad cost jumps to &#8377;138 per order (<strong>27.7% ACoS</strong>)&mdash;even though CPC never moved by a single rupee.
+            </div>
+
+            <h2 id="five-layers" class="heading-sub-section">2. The 5-Layer Seller Central + Ads Root-Cause Audit</h2>
+            <div class="guide-table-wrap">
+              <div class="comparison-ledger-card">
+                <table class="comparison-ledger-table">
+                  <caption>5 Diagnostic Layers When CPC Is Flat But ACoS Rises</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Layer</th>
+                      <th scope="col">Where to Check in Seller Central</th>
+                      <th scope="col" class="col-win">Typical Fix</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td data-label="Layer"><strong>1. Metro FC Stock &amp; Prime Speed</strong></td>
+                      <td data-label="Where to Check">Manage FBA Inventory + Detail Page delivery promise for Mumbai/Delhi/Bengaluru pin codes</td>
+                      <td data-label="Typical Fix" class="col-win">Shift traffic off low-stock variants; replenish metro FCs or enable Seller Flex</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Layer"><strong>2. Rival Coupons &amp; Buy Box</strong></td>
+                      <td data-label="Where to Check">Business Reports (Buy Box %) &amp; top-4 SERP competitors on mobile</td>
+                      <td data-label="Typical Fix" class="col-win">Counter time-bound coupons or highlight twin-pack savings in main image/title</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Layer"><strong>3. Review Rating Dip (&lt;4.0&starf;)</strong></td>
+                      <td data-label="Where to Check">Voice of the Customer + last 10 verified buyer reviews</td>
+                      <td data-label="Typical Fix" class="col-win">Quarantine defective batch; answer packaging objections in Gallery Slot 2 &amp; A+</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Layer"><strong>4. Placement Mix Drift</strong></td>
+                      <td data-label="Where to Check">Campaign Placements tab (Top of Search vs Rest of Search vs Product Pages)</td>
+                      <td data-label="Typical Fix" class="col-win">Shade base bids down and shift spend back toward Top-of-Search multipliers</td>
+                    </tr>
+                    <tr>
+                      <td data-label="Layer"><strong>5. Search Term Broad Bleed</strong></td>
+                      <td data-label="Where to Check">Sponsored Products Search Term Report (last 14 days, sorted by Spend with 0 Orders)</td>
+                      <td data-label="Typical Fix" class="col-win">Negate 12+ click / 0-order queries; isolate winners into single-SKU Exact</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <h2 id="triage" class="heading-sub-section">3. Our 72-Hour Triage Workflow</h2>
+            <ul class="service-list-light">
+              <li><i data-lucide="check" width="15" height="15" class="icon-check-emerald" aria-hidden="true"></i><span><strong>Hour 0&ndash;12 (Stop Inventory &amp; Price Bleed):</strong> Pause ads on out-of-stock child ASINs and check Buy Box &ge; 95% before touching keyword bids.</span></li>
+              <li><i data-lucide="check" width="15" height="15" class="icon-check-emerald" aria-hidden="true"></i><span><strong>Hour 12&ndash;48 (Harvest Negatives &amp; Placement Split):</strong> Negate non-converting terms with &ge;12 clicks and separate Top-of-Search exact winners from Rest-of-Search drift.</span></li>
+              <li><i data-lucide="check" width="15" height="15" class="icon-check-emerald" aria-hidden="true"></i><span><strong>Hour 48&ndash;72 (SQP Click-Share Check):</strong> Compare Search Query Performance click share vs purchase share to confirm whether shoppers are bouncing on the detail page.</span></li>
+            </ul>
+            <p class="subpage-note">
+              Related services: <a href="/amazon-ppc-management" class="inline-text-link">Amazon PPC Management</a> &bull; <a href="/amazon-listing-optimization" class="inline-text-link">Listing &amp; A+ SEO</a>
+            </p>
+
+            <h2 id="faq-guide" class="heading-sub-section">4. Frequently Asked Questions</h2>
+            <div class="faq-list">
+              <div class="faq-item active">
+                <button type="button" class="faq-toggle-btn" id="g1-faq-btn-1" aria-expanded="true" aria-controls="g1-faq-drawer-1">
+                  <span>Why did my Amazon.in ACoS jump from 15% to 28% when my CPC did not change?</span>
+                  <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+                </button>
+                <div class="faq-drawer" id="g1-faq-drawer-1" aria-labelledby="g1-faq-btn-1">
+                  Because ACoS = CPC / (Selling Price x Conversion Rate). If your CPC stays flat at &#8377;18 on a &#8377;499 product but your detail-page conversion rate drops from 24% to 13% due to an out-of-stock hero variant, lost Prime delivery speed, or a rival coupon, ACoS nearly doubles without any change in bid.
+                </div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-toggle-btn" id="g1-faq-btn-2" aria-expanded="false" aria-controls="g1-faq-drawer-2">
+                  <span>Should I immediately slash bids when ACoS spikes?</span>
+                  <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+                </button>
+                <div class="faq-drawer" id="g1-faq-drawer-2" aria-labelledby="g1-faq-btn-2" hidden>
+                  No. Slashing bids across the board cuts Top-of-Search impressions on your winning exact keywords while leaving the conversion leak unfixed. Audit regional Prime stock, Buy Box price parity, recent negative reviews, and Search Term drift first—then isolate or negate only bleeding terms.
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="subpage-cta-band subpage-mt">
+          <div>
+            <h2 class="heading-sub-section">Want Our Team to Audit Your Last 30 Days of Search Terms?</h2>
+            <p class="subpage-cta-copy">Get a free 48-hour leak report showing exact wasted spend, placement drift, and break-even targets.</p>
+          </div>
+          <div class="subpage-cta-actions">
+            <a href="/free-amazon-audit" class="btn btn-primary">
+              <span>Request Free 48-Hr Audit</span>
+              <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+            </a>
+            <a href="/guides/amazon-499-bid-ceiling-math" class="btn btn-outline-light">Next Guide: &#8377;499 Bid Math</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-title footer-brand-title" translate="no">CATCH<span>ABIT</span></div>
+          <p class="footer-brand-copy">
+            Amazon.in-first ads and seller management agency governed by CM2 contribution margin, with secondary expansion across Flipkart, Meesho, JioMart, Etsy, IndiaMart &amp; Shopify D2C.
+          </p>
+          <p class="footer-msme-line">MSME: <span translate="no">UDYAM-UP-26-0010317</span> &bull; 100% Digital</p>
+        </div>
+        <div>
+          <div class="footer-heading">Services</div>
+          <ul class="footer-menu">
+            <li><a href="/amazon-ppc-management">Amazon PPC Management</a></li>
+            <li><a href="/amazon-account-management">Account Management</a></li>
+            <li><a href="/amazon-listing-optimization">Listing &amp; A+ SEO</a></li>
+            <li><a href="/free-amazon-audit">Free 48-Hr Audit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Proof &amp; Guides</div>
+          <ul class="footer-menu">
+            <li><a href="/case-studies">Case Studies (Artello &amp; Scottons)</a></li>
+            <li><a href="/guides">Seller Growth Guides</a></li>
+            <li><a href="/guides/amazon-acos-spike-flat-cpc">ACoS Spike vs Flat CPC</a></li>
+            <li><a href="/guides/amazon-499-bid-ceiling-math">&#8377;499 Bid Ceiling Math</a></li>
+            <li><a href="/tools/amazon-acos-calculator">ACoS &amp; CM2 Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Company &amp; Legal</div>
+          <ul class="footer-menu">
+            <li><a href="/about-us">About CatchAbit</a></li>
+            <li><a href="mailto:support@catchabit.in">support@catchabit.in</a></li>
+            <li><a href="tel:+916360262318">+91 63602 62318</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/refund-policy">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CatchAbit Solutions. All Rights Reserved.</span>
+        <span>Amazon.in Ads &amp; Seller Management Agency (Independent Consultancy)</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/916360262318?text=Hi%20CatchAbit%20Team,%20we%20read%20your%20ACoS%20Spike%20guide%20and%20want%20a%20Free%2048-Hr%20Audit." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" aria-label="Chat with CatchAbit Strategy Desk on WhatsApp">
+    <i data-lucide="message-circle" width="18" height="18" aria-hidden="true"></i>
+    <span class="f-wa-text">WhatsApp Desk</span>
+  </a>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

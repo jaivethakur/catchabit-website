@@ -1,0 +1,12 @@
+name = "catchabit-website"
+main = "worker.js"
+compatibility_date = "2026-02-01"
+
+assets = { directory = "dist", binding = "ASSETS", run_worker_first = true }
+
+routes = [
+  { pattern = "https://catchabit.in/*", zone_name = "catchabit.in" },
+  { pattern = "https://www.catchabit.in/*", zone_name = "catchabit.in" },
+  { pattern = "http://catchabit.in/*", zone_name = "catchabit.in" },
+  { pattern = "http://www.catchabit.in/*", zone_name = "catchabit.in" }
+]

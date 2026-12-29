@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amazon Break-Even ACoS &amp; CM2 Calculator | CatchAbit</title>
+  <meta name="description" content="Calculate your Amazon.in Break-Even ACoS, ROAS, Target TACoS, and per-order Contribution Margin 2 (CM2) with a worked ₹500 break-even example.">
+  <link rel="canonical" href="https://catchabit.in/tools/amazon-acos-calculator">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#FFFFFF">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CatchAbit Solutions">
+  <meta property="og:title" content="Amazon.in Break-Even ACoS, ROAS &amp; CM2 Profit Calculator | CatchAbit">
+  <meta property="og:description" content="Calculate your exact Amazon.in Break-Even ACoS, Break-Even ROAS, Target TACoS, and net Contribution Margin 2 (CM2) per order.">
+  <meta property="og:url" content="https://catchabit.in/tools/amazon-acos-calculator">
+  <meta property="og:image" content="https://catchabit.in/og-image.jpg">
+
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="text/plain" href="https://catchabit.in/llms.txt" title="AI Assistant Summary">
+  <link rel="alternate" type="text/plain" href="https://catchabit.in/llms-full.txt" title="AI Assistant Full Context">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="/src/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://catchabit.in/tools/amazon-acos-calculator#app",
+        "name": "Amazon.in Break-Even ACoS, ROAS & CM2 Profit Calculator",
+        "url": "https://catchabit.in/tools/amazon-acos-calculator",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Any",
+        "description": "Interactive Amazon.in seller unit-economics tool calculating Break-Even ACoS, Break-Even ROAS, Target TACoS, per-order Contribution Margin 2 (CM2), and monthly recoverable capital.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        "provider": {
+          "@type": "Organization",
+          "@id": "https://catchabit.in/#org",
+          "name": "CatchAbit Solutions",
+          "url": "https://catchabit.in/",
+          "email": "support@catchabit.in",
+          "telephone": "+916360262318"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://catchabit.in/tools/amazon-acos-calculator#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://catchabit.in/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Amazon ACoS & CM2 Calculator",
+            "item": "https://catchabit.in/tools/amazon-acos-calculator"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://catchabit.in/tools/amazon-acos-calculator#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Break-Even ACoS on Amazon.in and how is it calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Break-Even ACoS is your pre-ad profit margin expressed as a percentage of Selling Price: (Selling Price minus Amazon Referral and FBA Fees minus COGS) divided by Selling Price times 100. For a ₹500 product with ₹140 in Amazon fees and ₹210 in COGS, pre-ad profit is ₹150, so Break-Even ACoS is 30% (3.33x ROAS)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between ACoS, TACoS, and Contribution Margin 2 (CM2)?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ACoS measures ad spend divided by ad-attributed sales only, whereas TACoS (Total Advertising Cost of Sales) divides ad spend by total store revenue including organic orders. Contribution Margin 2 (CM2) is the actual rupee profit you keep per order after subtracting Amazon fees, COGS, and blended ad spend."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What costs are excluded by default in this calculator?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Default inputs model Selling Price, combined Referral plus FBA weight-tier fees, and COGS plus packaging. Customer return reverse-logistics losses, aged FBA storage surcharges, promotional coupons, and GST input-tax-credit timing differences should be added into your fee percentage or COGS buffer for conservative bidding."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="theme-light-editorial">
+  <a href="#pageMain" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress-bar" id="scrollProgressBar" aria-hidden="true"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="navbar-container">
+      <a href="/" class="nav-brand" aria-label="CatchAbit Solutions Home" translate="no">
+        <div class="logo-mark" aria-hidden="true"><i data-lucide="layers" width="18" height="18"></i></div>
+        <div>
+          <div class="logo-title">CATCH<span>ABIT</span></div>
+          <div class="logo-sub">AMAZON.IN ADS &amp; GROWTH ARCHITECTS</div>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary Navigation">
+        <ul class="nav-menu">
+          <li><a href="/#services" class="nav-link">Services</a></li>
+          <li><a href="/case-studies" class="nav-link">Case Studies</a></li>
+          <li><a href="/guides" class="nav-link">Guides</a></li>
+          <li><a href="/tools/amazon-acos-calculator" class="nav-link" aria-current="page">Profit Calculator</a></li>
+          <li><a href="/about-us" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://wa.me/916360262318?text=Hi%20CatchAbit%20Team,%20we%20ran%20the%20Break-Even%20ACoS%20Calculator%20and%20want%20a%20Free%2048-Hr%20Audit." target="_blank" rel="noopener noreferrer" class="nav-wa-btn" aria-label="Chat on WhatsApp Strategy Desk">
+          <i data-lucide="message-circle" width="15" height="15" aria-hidden="true"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="/free-amazon-audit" class="btn-nav">
+          <span>Free 48-Hr Audit</span>
+          <i data-lucide="arrow-right" width="14" height="14" aria-hidden="true"></i>
+        </a>
+        <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="mobile-toggle-bars" aria-hidden="true">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" hidden aria-hidden="true"></div>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true" hidden>
+    <a href="/" class="mobile-drawer-link">Home <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/#profit-leaks" class="mobile-drawer-link">Margin Leaks <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/amazon-ppc-management" class="mobile-drawer-link">PPC Management <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/amazon-account-management" class="mobile-drawer-link">Account Management <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/amazon-listing-optimization" class="mobile-drawer-link">Listing Optimization <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/case-studies" class="mobile-drawer-link">Case Studies <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/guides" class="mobile-drawer-link">Seller Guides <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/tools/amazon-acos-calculator" class="mobile-drawer-link" aria-current="page">Profit Calculator <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <a href="/about-us" class="mobile-drawer-link">About CatchAbit <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i></a>
+    <div class="mobile-drawer-actions">
+      <a href="/free-amazon-audit" class="btn btn-primary btn-block">
+        <span>Free 48-Hr Audit</span>
+        <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+      </a>
+      <a href="https://wa.me/916360262318?text=Hi%20CatchAbit%20Team,%20we%20want%20a%20Free%2048-Hr%20Amazon.in%20Audit." target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-block">
+        <i data-lucide="message-circle" width="15" height="15" aria-hidden="true"></i>
+        <span>WhatsApp Strategy Desk</span>
+      </a>
+    </div>
+  </nav>
+
+  <main id="pageMain" tabindex="-1">
+    <section class="subpage-hero subpage-hero-compact">
+      <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Amazon Break-Even ACoS &amp; CM2 Calculator</span>
+        </nav>
+
+        <div class="eyebrow-pill eyebrow-light">
+          <i data-lucide="line-chart" width="13" height="13" aria-hidden="true"></i>
+          <span>FREE AMAZON.IN UNIT ECONOMICS TOOL</span>
+        </div>
+
+        <h1 class="display-hero subpage-title">
+          Amazon.in <span class="text-amber">Break-Even ACoS, ROAS &amp; CM2</span> Calculator
+        </h1>
+
+        <p class="hero-lead subpage-lead">
+          Know your exact break-even ACoS, target TACoS, and Contribution Margin 2 (CM2) per order before increasing Amazon Sponsored Products or Brands bids.
+        </p>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <div class="container">
+        <div class="lab-workbench-frame">
+          <div class="lab-panel active" id="panel-roi" role="region" aria-label="Amazon.in Break-Even ACoS and CM2 Calculator">
+            <div class="roi-grid">
+              <div class="diag-inputs-card">
+                <div class="roi-col-heading">1. SKU Unit Economics &amp; Ad Spend Inputs (Amazon.in)</div>
+                <p class="calc-cm2-def">
+                  <strong>Contribution Margin 2 (CM2):</strong> Net profit kept per order after Amazon Referral &amp; FBA fees, product COGS, and ad spend.
+                </p>
+
+                <div class="roi-preset-bar" role="group" aria-label="SKU Archetype Presets">
+                  <button type="button" class="roi-preset-chip active" data-roi-preset="serum" aria-pressed="true">&#8377;499 Hair Serum</button>
+                  <button type="button" class="roi-preset-chip" data-roi-preset="skincare" aria-pressed="false">&#8377;1,499 Skincare</button>
+                  <button type="button" class="roi-preset-chip" data-roi-preset="appliance" aria-pressed="false">&#8377;2,999 Appliance</button>
+                </div>
+
+                <div class="roi-inputs-grid">
+                  <div class="calc-input-tile">
+                    <label for="calcSellingPrice">Selling Price (&#8377;)</label>
+                    <input type="number" id="calcSellingPrice" name="calc_selling_price" class="calc-number-input tabular-nums" inputmode="decimal" min="149" max="25000" step="10" value="499" autocomplete="off">
+                  </div>
+                  <div class="calc-input-tile">
+                    <label for="calcFeePct">Referral + FBA Fee (%)</label>
+                    <input type="number" id="calcFeePct" name="calc_fee_pct" class="calc-number-input tabular-nums" inputmode="decimal" min="10" max="45" step="1" value="28" autocomplete="off">
+                  </div>
+                  <div class="calc-input-tile">
+                    <label for="calcCogs">COGS + Packaging (&#8377;)</label>
+                    <input type="number" id="calcCogs" name="calc_cogs" class="calc-number-input tabular-nums" inputmode="decimal" min="0" max="15000" step="10" value="135" autocomplete="off">
+                  </div>
+                  <div class="calc-input-tile">
+                    <label for="calcAdSharePct">Assumed Ad Share (%)</label>
+                    <input type="number" id="calcAdSharePct" name="calc_ad_share_pct" class="calc-number-input tabular-nums" inputmode="decimal" min="15" max="90" step="1" value="48" autocomplete="off">
+                  </div>
+                </div>
+
+                <div class="slider-box">
+                  <div class="slider-top-row">
+                    <label for="roiSpendSlider">Monthly Amazon Ad Spend</label>
+                    <span class="slider-badge tabular-nums" id="roiSpendLabel">&#8377;3,00,000 / mo</span>
+                  </div>
+                  <input type="range" id="roiSpendSlider" class="range-slider" min="50000" max="2500000" step="25000" value="300000">
+                </div>
+
+                <div class="slider-box">
+                  <div class="slider-top-row">
+                    <label for="roiAcosSlider">Current Portfolio ACoS %</label>
+                    <span class="slider-badge tabular-nums" id="roiAcosLabel">28% ACoS</span>
+                  </div>
+                  <input type="range" id="roiAcosSlider" class="range-slider" min="10" max="50" step="1" value="28">
+                </div>
+
+                <fieldset class="diag-check-fieldset">
+                  <legend class="roi-col-heading diag-check-legend">2. Current Account Bottlenecks (Check All That Apply)</legend>
+                  <div class="diag-check-grid">
+                    <label class="diag-check-item">
+                      <input type="checkbox" name="diag_leak" value="broad_bleed" checked>
+                      <span>Broad / Auto search terms running without weekly negative harvesting</span>
+                    </label>
+                    <label class="diag-check-item">
+                      <input type="checkbox" name="diag_leak" value="placement_mix" checked>
+                      <span>Unsegmented Top-of-Search vs Rest-of-Search placement bids</span>
+                    </label>
+                    <label class="diag-check-item">
+                      <input type="checkbox" name="diag_leak" value="listing_cvr">
+                      <span>Missing A+ comparison tables or &lt;4&starf; main-image CTR hook</span>
+                    </label>
+                    <label class="diag-check-item">
+                      <input type="checkbox" name="diag_leak" value="safet_leak" checked>
+                      <span>Unclaimed 48-hr Safe-T returns, lost inventory, or cubiscan fee hikes</span>
+                    </label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="diag-scorecard">
+                <div class="diag-score-banner tabular-nums" aria-live="polite">
+                  <div class="diag-score-main">
+                    <div class="diag-score-label">Account Efficiency Score</div>
+                    <div class="diag-score-row">
+                      <span class="diag-score-val" id="diagScoreVal">62 / 100</span>
+                      <span class="diag-grade-badge" id="diagGradeBadge">Grade C+ &bull; Margin Leakage Detected</span>
+                    </div>
+                  </div>
+                  <p class="diag-score-sub" id="diagScoreSub">3 active capital leaks detected across Search Term waste, placement mix, and Safe-T recovery.</p>
+                </div>
+
+                <div class="roi-metrics-cards tabular-nums" aria-live="polite">
+                  <div class="roi-stat-box roi-stat-featured">
+                    <div class="kpi-mini-label">True CM2 Profit Per Order</div>
+                    <div class="metric-ribbon-val" id="calcCm2PerOrder">&#8377;179 / order</div>
+                    <div class="roi-stat-sub" id="calcCm2Sub">35.9% net margin after FBA, COGS &amp; ads</div>
+                  </div>
+                  <div class="roi-stat-box">
+                    <div class="kpi-mini-label">Monthly Ad Revenue (Current &rarr; Projected)</div>
+                    <div class="metric-ribbon-val metric-rev-compare"><span id="roiCurrentRev">&#8377;10,71,429</span> &rarr; <span id="roiProjectedRev">&#8377;15,78,947</span></div>
+                    <div class="roi-stat-sub" id="calcOrdersSub">~3,164 projected ad orders / mo</div>
+                  </div>
+                  <div class="roi-stat-box">
+                    <div class="kpi-mini-label">Total Monthly Recoverable Capital</div>
+                    <div class="metric-ribbon-val kpi-val-emerald" id="roiWasteSaved">&#8377;1,14,421 / mo</div>
+                    <div class="roi-stat-sub">Search Term + Placement + 48-hr Safe-T recovery</div>
+                  </div>
+                  <div class="roi-stat-box">
+                    <div class="kpi-mini-label">Break-Even &amp; Target Margins</div>
+                    <div class="roi-tacos-val" id="roiTargetTacos">9.1% Target TACoS</div>
+                    <div class="roi-breakeven-sub" id="roiBreakEven">Break-Even: 44.9% ACoS (2.23x ROAS)</div>
+                    <div class="roi-stat-sub" id="roiRecommendedPlan">Full-Funnel Amazon.in Ads &amp; Governance &bull; Custom Scope</div>
+                  </div>
+                </div>
+
+                <div class="roi-loss-alert" id="roiLossAlert" role="status" aria-live="polite" hidden></div>
+
+                <div class="cm2-waterfall-card tabular-nums" id="cm2Waterfall" aria-label="Per-Unit Margin Waterfall Breakdown">
+                  <div class="cm2-waterfall-head">
+                    <span>Per-Unit Margin Waterfall</span>
+                    <span id="wfValPrice">Selling Price: &#8377;499 (100%)</span>
+                  </div>
+                  <div class="cm2-waterfall-bar" role="img" aria-label="Proportional breakdown of Selling Price into Amazon Fees, COGS, Ad Spend, and Net CM2">
+                    <div class="wf-seg wf-seg-fees" id="wfBarFees" style="width: 28%;"></div>
+                    <div class="wf-seg wf-seg-cogs" id="wfBarCogs" style="width: 27%;"></div>
+                    <div class="wf-seg wf-seg-ads" id="wfBarAds" style="width: 9.1%;"></div>
+                    <div class="wf-seg wf-seg-cm2" id="wfBarCm2" style="width: 35.9%;"></div>
+                  </div>
+                  <div class="cm2-waterfall-legend">
+                    <span class="wf-leg-item"><i class="wf-dot wf-dot-fees" aria-hidden="true"></i>Amazon Fees: <strong id="wfValFees">&#8377;140</strong></span>
+                    <span class="wf-leg-item"><i class="wf-dot wf-dot-cogs" aria-hidden="true"></i>COGS: <strong id="wfValCogs">&#8377;135</strong></span>
+                    <span class="wf-leg-item"><i class="wf-dot wf-dot-ads" aria-hidden="true"></i>Ad Spend: <strong id="wfValAds">&#8377;45</strong></span>
+                    <span class="wf-leg-item"><i class="wf-dot wf-dot-cm2" aria-hidden="true"></i>Net CM2: <strong id="wfValCm2">&#8377;179</strong></span>
+                  </div>
+                  <div class="roi-blended-sub" id="roiBlendedSub">Total Blended Store Rev: &#8377;32,89,473/mo (48% Ad Share &rarr; 9.1% TACoS)</div>
+                  <div class="calc-formula-note">
+                    <div>Formula: CM2 = Selling Price &minus; Amazon Fees &minus; COGS &minus; Ad Cost</div>
+                    <div>Break-Even ACoS = (Selling Price &minus; Amazon Fees &minus; COGS) &divide; Selling Price &times; 100</div>
+                  </div>
+                </div>
+
+                <div class="diag-action-box" aria-live="polite">
+                  <div class="diag-action-title">Your Priority 30-Day Recovery Roadmap</div>
+                  <ul class="diag-action-list" id="diagActionList">
+                    <li>Isolate high-converting Search Terms into exact-match campaigns and negate bleeding Broad/Auto terms weekly.</li>
+                    <li>Separate Top-of-Search placement multipliers (+120% to +220%) from low-intent Rest-of-Search tail bids.</li>
+                    <li>Activate daily 48-hour Safe-T return claims and FBA cubiscan weight audits to stop silent margin leakage.</li>
+                  </ul>
+                </div>
+
+                <div class="roi-cta-group">
+                  <button type="button" id="applyRoiToAuditBtn" class="btn btn-primary btn-block">
+                    <span>Take This Diagnostic Into a Free 48-Hr Audit</span>
+                    <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section subpage-section-stone">
+      <div class="container">
+        <div class="editorial-header">
+          <div>
+            <div class="eyebrow-pill eyebrow-light">Worked Unit-Economics Reference</div>
+            <h2 class="heading-section">Worked <span class="text-amber">&#8377;500 Break-Even ACoS</span> &amp; ROAS Example</h2>
+          </div>
+          <p class="editorial-subcopy">
+            Use this step-by-step &#8377;500 example to benchmark your catalog manually or verify spreadsheet formulas.
+          </p>
+        </div>
+
+        <div class="subpage-grid-2">
+          <article class="subpage-card tabular-nums">
+            <div class="service-pillar-tag">WORKED EXAMPLE (&#8377;500 SKU)</div>
+            <h3 class="heading-card">&#8377;500 Selling Price &rarr; 30% Break-Even ACoS (3.33x ROAS)</h3>
+            <div class="comparison-ledger-card">
+              <table class="comparison-ledger-table">
+                <caption>Step-by-Step Break-Even Breakdown for a &#8377;500 Amazon.in Product</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Line Item</th>
+                    <th scope="col">Calculation</th>
+                    <th scope="col" class="col-win">Result</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td data-label="Line Item"><strong>Selling Price</strong></td>
+                    <td data-label="Calculation">Customer checkout price on Amazon.in</td>
+                    <td data-label="Result" class="col-win">&#8377;500 (100%)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Line Item"><strong>Referral + FBA Fee (28%)</strong></td>
+                    <td data-label="Calculation">&#8377;500 &times; 0.28</td>
+                    <td data-label="Result" class="col-win">&minus;&#8377;140</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Line Item"><strong>COGS + Packaging</strong></td>
+                    <td data-label="Calculation">Landed unit cost + box/label</td>
+                    <td data-label="Result" class="col-win">&minus;&#8377;210</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Line Item"><strong>Pre-Ad Margin (CM1)</strong></td>
+                    <td data-label="Calculation">&#8377;500 &minus; &#8377;140 &minus; &#8377;210</td>
+                    <td data-label="Result" class="col-win">&#8377;150 / order (30.0%)</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Line Item"><strong>Break-Even ACoS &amp; ROAS</strong></td>
+                    <td data-label="Calculation">(&#8377;150 &divide; &#8377;500) &times; 100 | 100 &divide; 30</td>
+                    <td data-label="Result" class="col-win">30.0% ACoS = 3.33x ROAS</td>
+                  </tr>
+                  <tr>
+                    <td data-label="Line Item"><strong>Target ACoS for 15% CM2</strong></td>
+                    <td data-label="Calculation">30.0% CM1 &minus; 15.0% target net profit</td>
+                    <td data-label="Result" class="col-win">15.0% ACoS (&#8377;75 CM2 kept)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="subpage-card">
+            <div class="service-pillar-tag">FORMULA GUIDE &amp; EXCLUSIONS</div>
+            <h3 class="heading-card">Exact Equations &amp; What Default Inputs Exclude</h3>
+            <ul class="service-list-light">
+              <li><i data-lucide="check" width="15" height="15" class="icon-check-emerald" aria-hidden="true"></i><span><strong>Break-Even ACoS (%):</strong> ((Selling Price &minus; Amazon Fees &minus; COGS) &divide; Selling Price) &times; 100.</span></li>
+              <li><i data-lucide="check" width="15" height="15" class="icon-check-emerald" aria-hidden="true"></i><span><strong>Break-Even ROAS (x):</strong> 100 &divide; Break-Even ACoS (e.g. 100 &divide; 30 = 3.33x).</span></li>
+              <li><i data-lucide="check" width="15" height="15" class="icon-check-emerald" aria-hidden="true"></i><span><strong>Target TACoS (%):</strong> Optimized ACoS &times; Assumed Ad Share % (blended across paid + organic sales).</span></li>
+              <li><i data-lucide="alert-triangle" width="15" height="15" aria-hidden="true"></i><span><strong>Excluded by Default (Add Buffer):</strong> Customer return reverse-shipping losses, FBA aged storage surcharges, Lightning Deal / coupon discounts, and GST input-tax-credit timing differences.</span></li>
+            </ul>
+            <p class="subpage-note">
+              Need help diagnosing why your actual bank payout differs from Campaign Manager ROAS? Read our <a href="/guides/amazon-499-bid-ceiling-math" class="inline-text-link">&#8377;499&ndash;&#8377;999 Bid Ceiling Math Guide</a>, <a href="/amazon-ppc-management" class="inline-text-link">Amazon PPC Management</a>, or <a href="/amazon-account-management" class="inline-text-link">Full 360&deg; Account Management</a>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="subpage-section">
+      <div class="container">
+        <div class="editorial-header">
+          <div>
+            <div class="eyebrow-pill eyebrow-light">Calculator FAQ</div>
+            <h2 class="heading-section">Break-Even ACoS &amp; CM2 Questions</h2>
+          </div>
+          <p class="editorial-subcopy">
+            Quick clarifications for founders and finance teams reviewing SKU profitability.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button type="button" class="faq-toggle-btn" id="calc-faq-btn-1" aria-expanded="true" aria-controls="calc-faq-drawer-1">
+              <span>What is Break-Even ACoS on Amazon.in and how is it calculated?</span>
+              <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+            </button>
+            <div class="faq-drawer" id="calc-faq-drawer-1" aria-labelledby="calc-faq-btn-1">
+              Break-Even ACoS is your pre-ad profit margin expressed as a percentage of Selling Price: (Selling Price minus Amazon Referral and FBA Fees minus COGS) divided by Selling Price times 100. For a &#8377;500 product with &#8377;140 in Amazon fees and &#8377;210 in COGS, pre-ad profit is &#8377;150, so Break-Even ACoS is 30% (3.33x ROAS).
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-toggle-btn" id="calc-faq-btn-2" aria-expanded="false" aria-controls="calc-faq-drawer-2">
+              <span>What is the difference between ACoS, TACoS, and Contribution Margin 2 (CM2)?</span>
+              <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+            </button>
+            <div class="faq-drawer" id="calc-faq-drawer-2" aria-labelledby="calc-faq-btn-2" hidden>
+              ACoS measures ad spend divided by ad-attributed sales only, whereas TACoS (Total Advertising Cost of Sales) divides ad spend by total store revenue including organic orders. Contribution Margin 2 (CM2) is the actual rupee profit you keep per order after subtracting Amazon fees, COGS, and blended ad spend.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-toggle-btn" id="calc-faq-btn-3" aria-expanded="false" aria-controls="calc-faq-drawer-3">
+              <span>What costs are excluded by default in this calculator?</span>
+              <i data-lucide="plus" width="16" height="16" aria-hidden="true"></i>
+            </button>
+            <div class="faq-drawer" id="calc-faq-drawer-3" aria-labelledby="calc-faq-btn-3" hidden>
+              Default inputs model Selling Price, combined Referral plus FBA weight-tier fees, and COGS plus packaging. Customer return reverse-logistics losses, aged FBA storage surcharges, promotional coupons, and GST input-tax-credit timing differences should be added into your fee percentage or COGS buffer for conservative bidding.
+            </div>
+          </div>
+        </div>
+
+        <div class="subpage-cta-band">
+          <div>
+            <h2 class="heading-sub-section">Want SKU-Level Break-Even Targets Across Your Whole Catalog?</h2>
+            <p class="subpage-cta-copy">Our team audits every top ASIN&rsquo;s FBA fee tier, Search Term bleed, and break-even ACoS inside a free 48-hour diagnostic.</p>
+          </div>
+          <div class="subpage-cta-actions">
+            <a href="/free-amazon-audit" class="btn btn-primary">
+              <span>Request Free 48-Hr Audit</span>
+              <i data-lucide="arrow-right" width="16" height="16" aria-hidden="true"></i>
+            </a>
+            <a href="/amazon-ppc-management" class="btn btn-outline-light">Explore PPC Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo-title footer-brand-title" translate="no">CATCH<span>ABIT</span></div>
+          <p class="footer-brand-copy">
+            Amazon.in-first ads and seller management agency governed by CM2 contribution margin, with secondary expansion across Flipkart, Meesho, JioMart, Etsy, IndiaMart &amp; Shopify D2C.
+          </p>
+          <p class="footer-msme-line">MSME: <span translate="no">UDYAM-UP-26-0010317</span> &bull; 100% Digital</p>
+        </div>
+        <div>
+          <div class="footer-heading">Services</div>
+          <ul class="footer-menu">
+            <li><a href="/amazon-ppc-management">Amazon PPC Management</a></li>
+            <li><a href="/amazon-account-management">Account Management</a></li>
+            <li><a href="/amazon-listing-optimization">Listing &amp; A+ SEO</a></li>
+            <li><a href="/free-amazon-audit">Free 48-Hr Audit</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Proof &amp; Guides</div>
+          <ul class="footer-menu">
+            <li><a href="/case-studies">Case Studies (Artello &amp; Scottons)</a></li>
+            <li><a href="/guides">Seller Growth Guides</a></li>
+            <li><a href="/guides/amazon-acos-spike-flat-cpc">ACoS Spike vs Flat CPC</a></li>
+            <li><a href="/guides/amazon-499-bid-ceiling-math">&#8377;499 Bid Ceiling Math</a></li>
+            <li><a href="/tools/amazon-acos-calculator">ACoS &amp; CM2 Calculator</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Company &amp; Legal</div>
+          <ul class="footer-menu">
+            <li><a href="/about-us">About CatchAbit</a></li>
+            <li><a href="mailto:support@catchabit.in">support@catchabit.in</a></li>
+            <li><a href="tel:+916360262318">+91 63602 62318</a></li>
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-and-conditions">Terms &amp; Conditions</a></li>
+            <li><a href="/refund-policy">Refund Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 CatchAbit Solutions. All Rights Reserved.</span>
+        <span>Amazon.in Ads &amp; Seller Management Agency (Independent Consultancy)</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/916360262318?text=Hi%20CatchAbit%20Team,%20we%20ran%20the%20Break-Even%20ACoS%20Calculator%20and%20want%20help%20lowering%20our%20ACoS." target="_blank" rel="noopener noreferrer" class="floating-whatsapp-btn" aria-label="Chat with CatchAbit Strategy Desk on WhatsApp">
+    <i data-lucide="message-circle" width="18" height="18" aria-hidden="true"></i>
+    <span class="f-wa-text">WhatsApp Desk</span>
+  </a>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
